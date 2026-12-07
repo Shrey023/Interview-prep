@@ -28,10 +28,12 @@ export interface McqQuestion {
   subject: McqSubject;
   topic: string;
   difficulty: McqDifficulty;
+  questionType?: 'output' | 'concept';
   question: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  tags?: string[];
   isUserCreated?: boolean;
   source?: 'seed' | 'user' | 'gemini' | 'import';
   createdAt: string;
@@ -60,4 +62,5 @@ export interface McqSlice {
   questions: McqQuestion[];
   stats: Record<string, McqQuestionStat>;
   quizHistory: McqQuizRecord[];
+  appliedSeedPacks?: string[];
 }

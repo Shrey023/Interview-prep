@@ -12,6 +12,7 @@ import {
   Card,
   ConfirmDialog,
   EmptyState,
+  MarkdownView,
   Modal,
   ProgressBar,
   useToast,
@@ -140,7 +141,8 @@ export function McqBankAnalyticsPane({
         item.question.toLowerCase().includes(q) ||
         item.topic.toLowerCase().includes(q) ||
         item.subject.toLowerCase().includes(q) ||
-        item.explanation.toLowerCase().includes(q)
+        item.explanation.toLowerCase().includes(q) ||
+        (item.tags ?? []).some((t) => t.toLowerCase().includes(q))
       );
     });
   }, [questions, stats, search, subjectFilter, bookmarkedOnly]);
@@ -399,9 +401,13 @@ export function McqBankAnalyticsPane({
                         </>
                       )}
                     </div>
-                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 whitespace-pre-wrap">
-                      {item.question}
-                    </p>
+                    {item.question.includes('```') ? (
+                      <MarkdownView content={item.question} />
+                    ) : (
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100 whitespace-pre-wrap">
+                        {item.question}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
@@ -438,8 +444,9 @@ export function McqBankAnalyticsPane({
                   </div>
                 </div>
 
-                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-                  Answer: {OPTION_LETTERS[item.correctIndex]}. {item.options[item.correctIndex]}
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium whitespace-pre-wrap">
+                  Answer: {OPTION_LETTERS[item.correctIndex]}.{' '}
+                  {item.options[item.correctIndex].replace(/\n/g, ' / ')}
                 </p>
               </div>
             );

@@ -1,9 +1,586 @@
 import type { McqQuestion } from './types';
+import { CPP_PACK_60_QUESTIONS, JS_PACK_31_60_QUESTIONS } from './seedPackBatch2';
 
 const SEED_DATE = '2026-12-07T00:00:00.000Z';
 
+export const JS_PACK_30_ID = 'js-pack-30-v1';
+
+export const JS_PACK_30_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'mcq-js-001',
+    subject: 'JavaScript',
+    topic: 'Hoisting',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output of the following code in latest Node.js LTS?\n\n```js\nconsole.log(a);\nvar a = 5;\nconsole.log(b);\nlet b = 10;\n```',
+    options: [
+      'undefined\nReferenceError',
+      '5\n10',
+      'undefined\nundefined',
+      'ReferenceError\nReferenceError',
+    ],
+    correctIndex: 0,
+    explanation:
+      'var a is hoisted and initialized to undefined, so the first log prints undefined. let b is in the Temporal Dead Zone until its declaration, so accessing it throws ReferenceError. The second option would only apply if both were declared with var and assigned before use.',
+    tags: ['hoisting', 'var', 'let', 'tdz'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-002',
+    subject: 'JavaScript',
+    topic: 'Closures',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nfunction makeCounter() {\n  let count = 0;\n  return function() {\n    count += 1;\n    return count;\n  };\n}\nconst c1 = makeCounter();\nconst c2 = makeCounter();\nconsole.log(c1());\nconsole.log(c1());\nconsole.log(c2());\n```',
+    options: ['1\n2\n3', '1\n2\n1', '0\n1\n0', '1\n1\n1'],
+    correctIndex: 1,
+    explanation:
+      'Each call to makeCounter creates a separate closure with its own count variable. c1 and c2 are independent, so c1 increments to 1 then 2, while c2 starts fresh at 1. The first option wrongly assumes a shared count.',
+    tags: ['closures', 'scope', 'functions'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-003',
+    subject: 'JavaScript',
+    topic: 'this binding',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nconst obj = {\n  name: 'JS',\n  greet: function() {\n    return this.name;\n  },\n  arrowGreet: () => this.name\n};\nconsole.log(obj.greet());\nconsole.log(obj.arrowGreet());\n```",
+    options: ['JS\nJS', 'JS\nundefined', 'undefined\nJS', 'undefined\nundefined'],
+    correctIndex: 1,
+    explanation:
+      "A regular method receives this from the calling object, so greet returns 'JS'. An arrow function inherits this from the enclosing lexical scope (here the global object in Node, which has no name), so arrowGreet returns undefined. The first option confuses arrow this with method this.",
+    tags: ['this', 'arrow-functions', 'lexical-this'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-004',
+    subject: 'JavaScript',
+    topic: 'Event loop',
+    difficulty: 'Hard',
+    questionType: 'output',
+    question:
+      "What is the output order?\n\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');\n```",
+    options: ['A D C B', 'A B C D', 'A C D B', 'A D B C'],
+    correctIndex: 0,
+    explanation:
+      'Synchronous logs A and D run first. Promise callbacks are microtasks and run before the next macrotask, so C appears before the setTimeout callback B. The last option reverses microtask and macrotask order.',
+    tags: ['event-loop', 'microtask', 'macrotask', 'promise'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-005',
+    subject: 'JavaScript',
+    topic: 'Type coercion',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nconsole.log(0 == false);\nconsole.log(0 === false);\nconsole.log('' == 0);\nconsole.log(null == undefined);\n```",
+    options: [
+      'true true true true',
+      'true false true true',
+      'false false false false',
+      'true false false true',
+    ],
+    correctIndex: 1,
+    explanation:
+      "== performs type coercion: 0 and false both become 0, '' becomes 0, and null == undefined is a special true case. === requires identical type and value, so 0 === false is false. The first option incorrectly treats === the same as ==.",
+    tags: ['coercion', 'equality', 'null', 'undefined'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-006',
+    subject: 'JavaScript',
+    topic: 'Array methods',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst arr = [1, 2, 3, 4];\nconst res = arr.map(x => x * 2).filter(x => x > 5);\nconsole.log(res);\nconsole.log(arr);\n```',
+    options: [
+      '[6, 8]\n[1, 2, 3, 4]',
+      '[6, 8]\n[2, 4, 6, 8]',
+      '[4, 6, 8]\n[1, 2, 3, 4]',
+      '[6, 8]\n[6, 8]',
+    ],
+    correctIndex: 0,
+    explanation:
+      'map creates a new array [2,4,6,8]; filter keeps only values > 5, yielding [6,8]. The original arr is never mutated by map or filter. The second option confuses map with an in-place transform.',
+    tags: ['map', 'filter', 'immutability'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-007',
+    subject: 'JavaScript',
+    topic: 'Prototypes',
+    difficulty: 'Medium',
+    questionType: 'concept',
+    question: 'Which statement about the prototype chain is correct?',
+    options: [
+      'Every object has a prototype that is null',
+      'Object.prototype is the root of the prototype chain for ordinary objects and itself has null as its prototype',
+      'Arrays do not participate in the prototype chain',
+      "Changing an object's prototype after creation is impossible",
+    ],
+    correctIndex: 1,
+    explanation:
+      'Ordinary objects inherit from Object.prototype, whose [[Prototype]] is null, ending the chain. The first option is false because the immediate prototype is rarely null. Arrays inherit from Array.prototype which itself inherits from Object.prototype.',
+    tags: ['prototypes', 'inheritance', 'object'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-008',
+    subject: 'JavaScript',
+    topic: 'Promises',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nPromise.resolve(1)\n  .then(x => { throw new Error('fail'); })\n  .then(x => console.log('ok', x))\n  .catch(e => console.log('err', e.message))\n  .then(() => console.log('done'));\n```",
+    options: [
+      'ok 1\ndone',
+      'err fail\ndone',
+      'err fail',
+      'ok 1\nerr fail\ndone',
+    ],
+    correctIndex: 1,
+    explanation:
+      "The thrown error rejects the promise, skipping the next then and entering catch, which logs 'err fail'. After catch the chain continues with a resolved promise, so 'done' is logged. The first option ignores the rejection path.",
+    tags: ['promises', 'error-handling', 'then', 'catch'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-009',
+    subject: 'JavaScript',
+    topic: 'Destructuring',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst [a, b = 2, c] = [10];\nconsole.log(a, b, c);\n```',
+    options: [
+      '10 2 undefined',
+      '10 undefined undefined',
+      '10 2 2',
+      'undefined 2 undefined',
+    ],
+    correctIndex: 0,
+    explanation:
+      'a receives 10. b has a default of 2 because the corresponding element is missing. c is missing and has no default, so it is undefined. The second option forgets the default value for b.',
+    tags: ['destructuring', 'defaults', 'arrays'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-010',
+    subject: 'JavaScript',
+    topic: 'var let const',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\nfor (let j = 0; j < 3; j++) {\n  setTimeout(() => console.log(j), 0);\n}\n```',
+    options: [
+      '0 1 2\n0 1 2',
+      '3 3 3\n0 1 2',
+      '3 3 3\n3 3 3',
+      '0 1 2\n3 3 3',
+    ],
+    correctIndex: 1,
+    explanation:
+      'var i is function-scoped and shared; by the time the timeouts run, i is 3. let j is block-scoped per iteration, so each timeout captures its own j value 0, 1, 2. The first option would be correct only if both used let.',
+    tags: ['var', 'let', 'closures', 'loop'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-011',
+    subject: 'JavaScript',
+    topic: 'Truthy falsy',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      "Which of the following evaluates to true when used in a boolean context?\n\n```js\nBoolean([])\nBoolean({})\nBoolean(0)\nBoolean('')\n```",
+    options: [
+      'true true false false',
+      'false false false false',
+      'true false false false',
+      'true true true false',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Empty array and empty object are truthy. 0 and empty string are falsy. A common misconception is that any empty collection is falsy, which is why the second option is tempting but wrong.',
+    tags: ['truthy', 'falsy', 'boolean'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-012',
+    subject: 'JavaScript',
+    topic: 'Spread rest',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nfunction f(a, ...rest) {\n  console.log(a, rest);\n}\nf(1, 2, 3, 4);\nconst arr = [5, 6];\nconsole.log([...arr, 7]);\n```',
+    options: [
+      '1 [2, 3, 4]\n[5, 6, 7]',
+      '1 2 3 4\n[5, 6, 7]',
+      '1 [2, 3, 4]\n5 6 7',
+      '[1, 2, 3, 4]\n[5, 6, 7]',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Rest parameter collects remaining arguments into an array. Spread expands the array into individual elements for the new array literal. The second option treats rest as separate arguments instead of an array.',
+    tags: ['rest', 'spread', 'parameters'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-013',
+    subject: 'JavaScript',
+    topic: 'Shallow deep copy',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst original = { x: 1, y: { z: 2 } };\nconst shallow = { ...original };\nshallow.y.z = 99;\nconsole.log(original.y.z);\nconst deep = JSON.parse(JSON.stringify(original));\ndeep.y.z = 0;\nconsole.log(original.y.z);\n```',
+    options: ['99\n99', '2\n2', '99\n0', '99\n2'],
+    correctIndex: 0,
+    explanation:
+      'Spread performs a shallow copy, so nested objects are shared; mutating shallow.y.z also changes original.y.z to 99. JSON deep-clone creates a fully independent structure, so mutating deep.y.z to 0 does not affect original, which stays 99. The third option forgets that deep clone isolates the nested object.',
+    tags: ['shallow-copy', 'deep-copy', 'spread'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-014',
+    subject: 'JavaScript',
+    topic: 'IIFE',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\n(function(x) {\n  console.log(x * 2);\n})(5);\n```',
+    options: ['10', '5', 'undefined', 'ReferenceError'],
+    correctIndex: 0,
+    explanation:
+      'An IIFE runs immediately with the supplied argument 5, so it logs 10. There is no outer variable x that could produce a ReferenceError.',
+    tags: ['iife', 'functions'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-015',
+    subject: 'JavaScript',
+    topic: 'Currying',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst add = a => b => a + b;\nconst add5 = add(5);\nconsole.log(add5(3));\nconsole.log(add(2)(4));\n```',
+    options: ['8\n6', '5\n6', '8\n8', '3\n4'],
+    correctIndex: 0,
+    explanation:
+      'add returns a function that closes over a. add5 is that function with a fixed to 5, so add5(3) yields 8. The second call supplies both arguments successively and yields 6. The third option assumes both calls use the same fixed value.',
+    tags: ['currying', 'closures', 'higher-order'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-016',
+    subject: 'JavaScript',
+    topic: 'Map Set',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst s = new Set([1, 2, 2, 3]);\nconsole.log(s.size);\ns.add(4);\nconsole.log([...s]);\n```',
+    options: [
+      '3\n[1, 2, 3, 4]',
+      '4\n[1, 2, 2, 3, 4]',
+      '3\n[1, 2, 2, 3, 4]',
+      '4\n[1, 2, 3, 4]',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Set stores unique values, so the initial size is 3. Adding 4 increases the size and the spread shows the unique elements in insertion order. The second option treats Set like an array that keeps duplicates.',
+    tags: ['set', 'map', 'collections'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-017',
+    subject: 'JavaScript',
+    topic: 'Generators',
+    difficulty: 'Hard',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nfunction* gen() {\n  yield 1;\n  yield 2;\n  return 3;\n}\nconst g = gen();\nconsole.log(g.next());\nconsole.log(g.next());\nconsole.log(g.next());\n```',
+    options: [
+      '{ value: 1, done: false }\n{ value: 2, done: false }\n{ value: 3, done: true }',
+      '{ value: 1, done: false }\n{ value: 2, done: false }\n{ value: undefined, done: true }',
+      '{ value: 1, done: true }\n{ value: 2, done: true }\n{ value: 3, done: true }',
+      '{ value: 1, done: false }\n{ value: 2, done: false }\n{ value: 3, done: false }',
+    ],
+    correctIndex: 0,
+    explanation:
+      'yield produces values with done:false. The return value appears as value on the final next() call with done:true. The second option would be correct only if the generator had no return statement.',
+    tags: ['generators', 'yield', 'iterator'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-018',
+    subject: 'JavaScript',
+    topic: 'Event bubbling',
+    difficulty: 'Medium',
+    questionType: 'concept',
+    question:
+      'In the DOM event model, which statement is correct about the default phase order?',
+    options: [
+      'Capturing phase runs from target to root, then bubbling from root to target',
+      'Bubbling phase runs from target up to root; capturing runs from root down to target',
+      'Only the bubbling phase exists by default; capturing must be enabled explicitly and runs after bubbling',
+      'Events always stop at the target and never propagate',
+    ],
+    correctIndex: 1,
+    explanation:
+      'The capture phase travels from the root down to the target; the bubble phase travels from the target back up to the root. Listeners registered with the capture flag true fire during the downward phase. The first option reverses the two phases.',
+    tags: ['events', 'bubbling', 'capturing', 'dom'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-019',
+    subject: 'JavaScript',
+    topic: 'localStorage cookies',
+    difficulty: 'Easy',
+    questionType: 'concept',
+    question:
+      'Which storage mechanism is automatically sent to the server with every HTTP request to the same origin?',
+    options: ['localStorage', 'sessionStorage', 'cookies', 'IndexedDB'],
+    correctIndex: 2,
+    explanation:
+      'Cookies are included in the Cookie header of matching requests by the browser. localStorage and sessionStorage are purely client-side and never sent automatically. IndexedDB is also client-only.',
+    tags: ['storage', 'cookies', 'localstorage'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-020',
+    subject: 'JavaScript',
+    topic: 'Floating point',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconsole.log(0.1 + 0.2 === 0.3);\nconsole.log(Number((0.1 + 0.2).toFixed(1)) === 0.3);\n```',
+    options: ['true\ntrue', 'false\ntrue', 'false\nfalse', 'true\nfalse'],
+    correctIndex: 1,
+    explanation:
+      'IEEE-754 binary floating point cannot represent 0.1 and 0.2 exactly, so their sum is slightly larger than 0.3 and the strict equality is false. Rounding to one decimal place produces the expected 0.3, making the second comparison true.',
+    tags: ['floating-point', 'precision', 'number'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-021',
+    subject: 'JavaScript',
+    topic: 'parseInt Number',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nconsole.log(parseInt('10px'));\nconsole.log(parseInt('10', 2));\nconsole.log(Number('10px'));\nconsole.log(Number(''));\n```",
+    options: [
+      '10\n2\nNaN\n0',
+      '10\n10\nNaN\n0',
+      'NaN\n2\nNaN\n0',
+      '10\n2\n10\n0',
+    ],
+    correctIndex: 0,
+    explanation:
+      "parseInt stops at the first non-digit and returns 10; with radix 2 it parses '10' as binary 2. Number('10px') fails completely and yields NaN; Number('') is defined as 0. The second option forgets the radix interpretation.",
+    tags: ['parseInt', 'Number', 'coercion'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-022',
+    subject: 'JavaScript',
+    topic: 'Strict mode',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output in non-strict mode versus strict mode?\n\n```js\nfunction f() {\n  x = 10;\n  return x;\n}\nconsole.log(f());\n```',
+    options: [
+      'non-strict: 10, strict: ReferenceError',
+      'non-strict: ReferenceError, strict: 10',
+      'both modes: 10',
+      'both modes: ReferenceError',
+    ],
+    correctIndex: 0,
+    explanation:
+      'In non-strict mode an undeclared assignment creates a global variable. In strict mode the same assignment throws ReferenceError because x is not declared. The third option ignores the strict-mode rule.',
+    tags: ['strict-mode', 'variables', 'scope'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-023',
+    subject: 'JavaScript',
+    topic: 'Getters setters',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst obj = {\n  _n: 0,\n  get n() { return this._n; },\n  set n(v) { this._n = v * 2; }\n};\nobj.n = 5;\nconsole.log(obj.n);\n```',
+    options: ['5', '10', '0', 'undefined'],
+    correctIndex: 1,
+    explanation:
+      'The setter multiplies the assigned value by 2 and stores it in _n. The getter later returns that stored value, which is 10. The first option would be correct only if the setter performed a direct assignment.',
+    tags: ['getters', 'setters', 'accessors'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-024',
+    subject: 'JavaScript',
+    topic: 'Array methods',
+    difficulty: 'Hard',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconst a = [3, 1, 4, 1, 5];\na.sort();\nconsole.log(a);\na.sort((x, y) => x - y);\nconsole.log(a);\n```',
+    options: [
+      '[1, 1, 3, 4, 5]\n[1, 1, 3, 4, 5]',
+      '[1, 1, 3, 4, 5]\n[3, 1, 4, 1, 5]',
+      '[3, 1, 4, 1, 5]\n[1, 1, 3, 4, 5]',
+      '[1, 3, 4, 1, 5]\n[1, 1, 3, 4, 5]',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Default sort converts elements to strings and compares lexicographically, which for these single digits happens to produce ascending numeric order. The explicit numeric comparator also yields the same sorted array. The original order is permanently changed by the first sort.',
+    tags: ['sort', 'array', 'comparator'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-025',
+    subject: 'JavaScript',
+    topic: 'call apply bind',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nfunction greet(greeting, punct) {\n  return greeting + ' ' + this.name + punct;\n}\nconst person = { name: 'Ada' };\nconsole.log(greet.call(person, 'Hi', '!'));\nconsole.log(greet.apply(person, ['Hello', '.']));\nconst bound = greet.bind(person, 'Hey');\nconsole.log(bound('?'));\n```",
+    options: [
+      'Hi Ada!\nHello Ada.\nHey Ada?',
+      'Hi Ada!\nHello Ada.\nHey ?',
+      'undefined\nundefined\nHey Ada?',
+      'Hi Ada!\nHello Ada.\nundefined',
+    ],
+    correctIndex: 0,
+    explanation:
+      'call and apply both set this to person and supply the remaining arguments (apply expects an array). bind creates a new function with this fixed and the first argument pre-filled, so the later call only needs the final punctuation. The second option forgets that bind also fixes this.',
+    tags: ['call', 'apply', 'bind', 'this'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-026',
+    subject: 'JavaScript',
+    topic: 'Scope chain',
+    difficulty: 'Hard',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nlet x = 'global';\nfunction outer() {\n  let x = 'outer';\n  function inner() {\n    console.log(x);\n  }\n  return inner;\n}\nconst fn = outer();\nfn();\n```",
+    options: ['global', 'outer', 'undefined', 'ReferenceError'],
+    correctIndex: 1,
+    explanation:
+      'inner closes over the lexical environment of outer, so it sees the x declared in outer, not the global x. The function is returned and later invoked, yet the captured scope remains. The first option would be correct only for a free variable that was never shadowed.',
+    tags: ['scope', 'closures', 'lexical'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-027',
+    subject: 'JavaScript',
+    topic: 'Object.freeze',
+    difficulty: 'Medium',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\n'use strict';\nconst obj = { a: 1 };\nObject.freeze(obj);\ntry {\n  obj.a = 2;\n  console.log(obj.a);\n} catch (e) {\n  console.log('error');\n}\n```",
+    options: ['2', '1', 'error', 'undefined'],
+    correctIndex: 2,
+    explanation:
+      "In strict mode, assignment to a frozen property throws a TypeError, which is caught and logged as 'error'. In non-strict mode the assignment would silently fail and leave the value 1. The second option would be the non-strict result.",
+    tags: ['freeze', 'strict-mode', 'immutability'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-028',
+    subject: 'JavaScript',
+    topic: 'typeof',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      'What is the output?\n\n```js\nconsole.log(typeof null);\nconsole.log(typeof undefined);\nconsole.log(typeof []);\nconsole.log(typeof function(){});\n```',
+    options: [
+      'object\nundefined\nobject\nfunction',
+      'null\nundefined\narray\nfunction',
+      'object\nundefined\narray\nfunction',
+      'null\nundefined\nobject\nobject',
+    ],
+    correctIndex: 0,
+    explanation:
+      "typeof null is the well-known historical quirk returning 'object'. typeof undefined is 'undefined'. Arrays are objects, so typeof [] is 'object'. Functions have their own typeof result 'function'. The second option reflects the intuitive but incorrect answers for null and arrays.",
+    tags: ['typeof', 'null', 'types'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-029',
+    subject: 'JavaScript',
+    topic: 'Async await',
+    difficulty: 'Hard',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nasync function f() {\n  console.log('1');\n  await Promise.resolve();\n  console.log('2');\n}\nconsole.log('3');\nf();\nconsole.log('4');\n```",
+    options: ['3 1 4 2', '3 1 2 4', '1 3 4 2', '3 4 1 2'],
+    correctIndex: 0,
+    explanation:
+      'The async function runs synchronously until the first await, logging 1. The await schedules the remainder as a microtask. Meanwhile the outer code continues, logging 4. After the current stack clears, the microtask runs and logs 2. The second option would place 2 before 4, which would require a synchronous wait.',
+    tags: ['async', 'await', 'microtask', 'event-loop'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+  {
+    id: 'mcq-js-030',
+    subject: 'JavaScript',
+    topic: 'NaN',
+    difficulty: 'Easy',
+    questionType: 'output',
+    question:
+      "What is the output?\n\n```js\nconsole.log(NaN === NaN);\nconsole.log(Number.isNaN(NaN));\nconsole.log(isNaN('hello'));\nconsole.log(Number.isNaN('hello'));\n```",
+    options: [
+      'false\ntrue\ntrue\nfalse',
+      'true\ntrue\ntrue\nfalse',
+      'false\ntrue\nfalse\nfalse',
+      'false\nfalse\ntrue\ntrue',
+    ],
+    correctIndex: 0,
+    explanation:
+      "NaN is the only value that is not equal to itself, so NaN === NaN is false. Number.isNaN correctly identifies NaN and returns false for non-numeric values. The global isNaN coerces its argument, so isNaN('hello') is true. The second option wrongly assumes NaN equals itself.",
+    tags: ['NaN', 'equality', 'Number.isNaN'],
+    source: 'seed',
+    createdAt: SEED_DATE,
+  },
+];
+
 export const SEED_MCQ_QUESTIONS: McqQuestion[] = [
-  // ===================== JAVASCRIPT (5) =====================
+  // ===================== JAVASCRIPT (65) =====================
+  ...JS_PACK_30_QUESTIONS,
+  ...JS_PACK_31_60_QUESTIONS,
   {
     id: 'mcq-js-1',
     subject: 'JavaScript',
@@ -89,7 +666,8 @@ export const SEED_MCQ_QUESTIONS: McqQuestion[] = [
     createdAt: SEED_DATE,
   },
 
-  // ===================== C++ (5) =====================
+  // ===================== C++ (65) =====================
+  ...CPP_PACK_60_QUESTIONS,
   {
     id: 'mcq-cpp-1',
     subject: 'C++',

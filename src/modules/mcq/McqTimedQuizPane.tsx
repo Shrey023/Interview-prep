@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Play, RotateCcw, XCircle } from 'lucide-react';
-import { Card, Timer } from '../../components';
+import { Card, MarkdownView, Timer } from '../../components';
 import { getSubjectMeta } from '../../core/subjects';
 import { shuffleArray } from './storage';
 import {
@@ -282,9 +282,13 @@ export function McqTimedQuizPane({
               <span>{q.difficulty}</span>
             </div>
 
-            <div className="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-wrap">
-              {q.question}
-            </div>
+            {q.question.includes('```') ? (
+              <MarkdownView content={q.question} className="text-base" />
+            ) : (
+              <div className="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-wrap">
+                {q.question}
+              </div>
+            )}
 
             <div className="space-y-2.5">
               {q.options.map((opt, idx) => {
@@ -303,7 +307,13 @@ export function McqTimedQuizPane({
                     <span className="font-mono text-xs font-semibold text-slate-500 mt-0.5 shrink-0">
                       {OPTION_LETTERS[idx]}.
                     </span>
-                    <span className="text-sm">{opt}</span>
+                    <span
+                      className={`text-sm whitespace-pre-wrap ${
+                        opt.includes('\n') ? 'font-mono text-xs leading-relaxed' : ''
+                      }`}
+                    >
+                      {opt}
+                    </span>
                   </button>
                 );
               })}
@@ -403,18 +413,23 @@ export function McqTimedQuizPane({
                 )}
               </div>
 
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100 whitespace-pre-wrap">
-                {q.question}
-              </p>
+              {q.question.includes('```') ? (
+                <MarkdownView content={q.question} />
+              ) : (
+                <p className="text-sm font-medium text-slate-900 dark:text-slate-100 whitespace-pre-wrap">
+                  {q.question}
+                </p>
+              )}
 
               <div className="text-xs space-y-1">
                 {picked !== undefined && !isCorrect && (
-                  <p className="text-red-700 dark:text-red-400">
-                    Your answer: {OPTION_LETTERS[picked]}. {q.options[picked]}
+                  <p className="text-red-700 dark:text-red-400 whitespace-pre-wrap">
+                    Your answer: {OPTION_LETTERS[picked]}. {q.options[picked].replace(/\n/g, ' / ')}
                   </p>
                 )}
-                <p className="text-emerald-700 dark:text-emerald-400 font-medium">
-                  Correct answer: {OPTION_LETTERS[q.correctIndex]}. {q.options[q.correctIndex]}
+                <p className="text-emerald-700 dark:text-emerald-400 font-medium whitespace-pre-wrap">
+                  Correct answer: {OPTION_LETTERS[q.correctIndex]}.{' '}
+                  {q.options[q.correctIndex].replace(/\n/g, ' / ')}
                 </p>
                 <p className="text-slate-600 dark:text-slate-400 pt-1 leading-relaxed">
                   {q.explanation}

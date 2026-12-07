@@ -1,4 +1,14 @@
-import { SEED_MCQ_QUESTIONS } from './seedQuestions';
+import {
+  JS_PACK_30_ID,
+  JS_PACK_30_QUESTIONS,
+  SEED_MCQ_QUESTIONS,
+} from './seedQuestions';
+import {
+  CPP_PACK_60_ID,
+  CPP_PACK_60_QUESTIONS,
+  JS_PACK_31_60_ID,
+  JS_PACK_31_60_QUESTIONS,
+} from './seedPackBatch2';
 import type {
   McqQuestion,
   McqQuestionStat,
@@ -6,14 +16,64 @@ import type {
   McqSubject,
 } from './types';
 
+interface McqSeedPack {
+  id: string;
+  questions: McqQuestion[];
+}
+
+const MCQ_SEED_PACKS: McqSeedPack[] = [
+  { id: JS_PACK_30_ID, questions: JS_PACK_30_QUESTIONS },
+  { id: JS_PACK_31_60_ID, questions: JS_PACK_31_60_QUESTIONS },
+  { id: CPP_PACK_60_ID, questions: CPP_PACK_60_QUESTIONS },
+];
+
 export function createInitialMcqSlice(): McqSlice {
   return {
     questions: SEED_MCQ_QUESTIONS.map((q) => ({
       ...q,
       options: [...q.options] as [string, string, string, string],
+      tags: q.tags ? [...q.tags] : undefined,
     })),
     stats: {},
     quizHistory: [],
+    appliedSeedPacks: MCQ_SEED_PACKS.map((p) => p.id),
+  };
+}
+
+export function hasPendingMcqSeedPacks(slice: McqSlice | undefined): boolean {
+  if (!slice) return false;
+  const applied = new Set(slice.appliedSeedPacks ?? []);
+  return MCQ_SEED_PACKS.some((pack) => !applied.has(pack.id));
+}
+
+/**
+ * Merges any newly added built-in MCQ seed packs into an existing user's saved slice
+ * without wiping their stats, bookmarks, quiz history, or custom questions.
+ */
+export function mergePendingMcqSeedPacks(slice: McqSlice): McqSlice {
+  const applied = new Set(slice.appliedSeedPacks ?? []);
+  const existingIds = new Set((slice.questions ?? []).map((q) => q.id));
+  const additions: McqQuestion[] = [];
+
+  for (const pack of MCQ_SEED_PACKS) {
+    if (applied.has(pack.id)) continue;
+    for (const q of pack.questions) {
+      if (!existingIds.has(q.id)) {
+        additions.push({
+          ...q,
+          options: [...q.options] as [string, string, string, string],
+          tags: q.tags ? [...q.tags] : undefined,
+        });
+        existingIds.add(q.id);
+      }
+    }
+    applied.add(pack.id);
+  }
+
+  return {
+    ...slice,
+    questions: [...additions, ...(slice.questions ?? [])],
+    appliedSeedPacks: Array.from(applied),
   };
 }
 

@@ -8,7 +8,7 @@ import {
   Shuffle,
   XCircle,
 } from 'lucide-react';
-import { Card, EmptyState } from '../../components';
+import { Card, EmptyState, MarkdownView } from '../../components';
 import { getSubjectMeta } from '../../core/subjects';
 import { isDueForRevision, shuffleArray } from './storage';
 import {
@@ -383,9 +383,13 @@ export function McqPracticePane({
           </div>
 
           {/* Prompt */}
-          <div className="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-wrap">
-            {currentQuestion.question}
-          </div>
+          {currentQuestion.question.includes('```') ? (
+            <MarkdownView content={currentQuestion.question} className="text-base" />
+          ) : (
+            <div className="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-wrap">
+              {currentQuestion.question}
+            </div>
+          )}
 
           {/* Options */}
           <div className="space-y-2.5">
@@ -421,7 +425,13 @@ export function McqPracticePane({
                     <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5 shrink-0">
                       {OPTION_LETTERS[idx]}.
                     </span>
-                    <span className="text-sm leading-snug">{opt}</span>
+                    <span
+                      className={`text-sm leading-snug whitespace-pre-wrap ${
+                        opt.includes('\n') ? 'font-mono text-xs leading-relaxed' : ''
+                      }`}
+                    >
+                      {opt}
+                    </span>
                   </div>
 
                   {revealed && isCorrectOption && (

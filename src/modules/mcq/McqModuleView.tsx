@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Tabs } from '../../components';
 import { usePrepOS } from '../../core/store';
 import type { ModuleViewProps } from '../../core/types';
@@ -10,7 +10,9 @@ import {
   computeUpdatedStat,
   createInitialMcqSlice,
   getDefaultStat,
+  hasPendingMcqSeedPacks,
   isDueForRevision,
+  mergePendingMcqSeedPacks,
 } from './storage';
 import type { McqQuestion, McqQuizRecord, McqSlice } from './types';
 
@@ -21,6 +23,15 @@ export function McqModuleView({ moduleId }: ModuleViewProps) {
   const [activeTab, setActiveTab] = useState<McqTab>('practice');
 
   const slice = getModuleSlice<McqSlice>(moduleId, createInitialMcqSlice());
+
+  useEffect(() => {
+    if (hasPendingMcqSeedPacks(slice)) {
+      setModuleSlice<McqSlice>(moduleId, (prev) =>
+        mergePendingMcqSeedPacks(prev ?? createInitialMcqSlice())
+      );
+    }
+  }, [moduleId, slice, setModuleSlice]);
+
   const questions = slice?.questions ?? [];
   const stats = slice?.stats ?? {};
   const quizHistory = slice?.quizHistory ?? [];

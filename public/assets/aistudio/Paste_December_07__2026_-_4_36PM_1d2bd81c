@@ -1,0 +1,432 @@
+[
+  {
+    "id": "mcq-js-031",
+    "subject": "JavaScript",
+    "topic": "ES6 modules",
+    "difficulty": "Medium",
+    "type": "concept",
+    "question": "In an ES module, which statement correctly describes the default export and a named export?",
+    "options": [
+      "A module can have multiple default exports and any number of named exports",
+      "A module may have at most one default export and any number of named exports",
+      "Default exports must be imported with curly braces while named exports are imported without them",
+      "Named exports are always evaluated lazily while default exports are evaluated immediately"
+    ],
+    "correctIndex": 1,
+    "explanation": "The language allows only a single default export per module, while any number of named exports are permitted. The import syntax is the opposite of the third option: default is imported without braces, named with braces.",
+    "tags": ["modules", "export", "import"]
+  },
+  {
+    "id": "mcq-js-032",
+    "subject": "JavaScript",
+    "topic": "WeakMap",
+    "difficulty": "Medium",
+    "type": "concept",
+    "question": "Which of the following is a key characteristic of WeakMap?",
+    "options": [
+      "Its keys can be any value including primitives and the collection is iterable",
+      "Its keys must be objects, the collection is not iterable, and entries can be garbage-collected when the key is no longer referenced elsewhere",
+      "It maintains insertion order and supports a size property like Map",
+      "It prevents the values from ever being garbage-collected"
+    ],
+    "correctIndex": 1,
+    "explanation": "WeakMap keys are restricted to objects; the map itself is not iterable and does not expose size. When no other references to a key remain, the entry may be collected. Map allows any key and is iterable, which is the common confusion.",
+    "tags": ["weakmap", "map", "memory"]
+  },
+  {
+    "id": "mcq-js-033",
+    "subject": "JavaScript",
+    "topic": "Event loop",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output order?\n\n```js\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => {\n  console.log('promise1');\n  setTimeout(() => console.log('timeout2'), 0);\n}).then(() => console.log('promise2'));\nconsole.log('end');\n```",
+    "options": [
+      "start end promise1 promise2 timeout timeout2",
+      "start end timeout promise1 promise2 timeout2",
+      "start promise1 promise2 end timeout timeout2",
+      "start end promise1 timeout promise2 timeout2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synchronous code logs start and end first. Microtasks (promise1 then promise2) run completely before any macrotask. The first setTimeout is a macrotask that runs after the microtask queue drains; the nested setTimeout becomes another macrotask after that. The second option incorrectly interleaves the first timeout before the microtasks.",
+    "tags": ["event-loop", "microtask", "macrotask", "promise"]
+  },
+  {
+    "id": "mcq-js-034",
+    "subject": "JavaScript",
+    "topic": "this binding",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst obj = {\n  value: 42,\n  getValue: function() { return this.value; }\n};\nconst unbound = obj.getValue;\nconsole.log(unbound());\nconsole.log(unbound.call(obj));\nconst bound = unbound.bind(obj);\nconsole.log(bound());\n```",
+    "options": ["42\\n42\\n42", "undefined\\n42\\n42", "42\\nundefined\\n42", "undefined\\nundefined\\n42"],
+    "correctIndex": 1,
+    "explanation": "When the method is extracted, this is no longer the object (in non-strict Node it becomes the global object which has no value). call and bind restore the correct this, so the last two calls return 42. The first option assumes this is preserved on extraction.",
+    "tags": ["this", "bind", "call", "method-extraction"]
+  },
+  {
+    "id": "mcq-js-035",
+    "subject": "JavaScript",
+    "topic": "Array methods",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst arr = [10, 20, 30, 40];\nconst sliced = arr.slice(1, 3);\nconst spliced = arr.splice(1, 2);\nconsole.log(sliced);\nconsole.log(spliced);\nconsole.log(arr);\n```",
+    "options": [
+      "[20, 30]\\n[20, 30]\\n[10, 40]",
+      "[20, 30]\\n[20, 30]\\n[10, 20, 30, 40]",
+      "[10, 20]\\n[20, 30]\\n[10, 40]",
+      "[20, 30]\\n[30, 40]\\n[10, 20]"
+    ],
+    "correctIndex": 0,
+    "explanation": "slice returns a shallow copy of the selected range without mutating the original. splice removes elements from the original and returns the removed portion. After splice the original array is left with [10, 40]. The second option forgets that splice mutates.",
+    "tags": ["slice", "splice", "array"]
+  },
+  {
+    "id": "mcq-js-036",
+    "subject": "JavaScript",
+    "topic": "Closures",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nfunction createFunctions() {\n  const result = [];\n  for (var i = 0; i < 3; i++) {\n    result.push(function() { return i; });\n  }\n  return result;\n}\nconst fns = createFunctions();\nconsole.log(fns[0](), fns[1](), fns[2]());\n```",
+    "options": ["0 1 2", "3 3 3", "0 0 0", "undefined undefined undefined"],
+    "correctIndex": 1,
+    "explanation": "var i is function-scoped and shared by all closures created in the loop. By the time the functions run, the loop has finished and i is 3, so every call returns 3. Using let would give the first option.",
+    "tags": ["closures", "var", "loop"]
+  },
+  {
+    "id": "mcq-js-037",
+    "subject": "JavaScript",
+    "topic": "Type coercion",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log([] + []);\nconsole.log([] + {});\nconsole.log({} + []);\nconsole.log({} + {});\n```",
+    "options": [
+      "\"\"\\n\"[object Object]\"\\n\"[object Object]\"\\n\"[object Object][object Object]\"",
+      "0\\n[object Object]\\n[object Object]\\nNaN",
+      "[]\\n[object Object]\\n[object Object]\\n[object Object][object Object]",
+      "\"\"\\n\"[object Object]\"\\n0\\nNaN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both operands are converted to primitives via ToPrimitive. Empty array becomes the empty string; ordinary object becomes \"[object Object]\". Consequently []+[] is \"\", []+{} and {}+[] are \"[object Object]\", and {}+{} concatenates two of those strings. Numeric addition is not involved.",
+    "tags": ["coercion", "addition", "toPrimitive"]
+  },
+  {
+    "id": "mcq-js-038",
+    "subject": "JavaScript",
+    "topic": "Promises",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst p = Promise.reject(new Error('boom'));\np.then(() => console.log('then')).catch(e => console.log('catch', e.message));\np.catch(e => console.log('direct', e.message));\n```",
+    "options": [
+      "catch boom\\ndirect boom",
+      "then\\ncatch boom",
+      "direct boom\\ncatch boom",
+      "catch boom"
+    ],
+    "correctIndex": 0,
+    "explanation": "A rejected promise can have multiple independent handlers. Both the chained catch and the direct catch fire, each logging the error message. The order of the two catch logs is implementation-dependent but both appear; the first option shows a typical order. There is no then fulfillment.",
+    "tags": ["promises", "rejection", "catch"]
+  },
+  {
+    "id": "mcq-js-039",
+    "subject": "JavaScript",
+    "topic": "Destructuring",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst user = { id: 1, profile: { name: 'Sam', age: 30 } };\nconst { profile: { name, age: years }, id } = user;\nconsole.log(name, years, id);\n```",
+    "options": ["Sam 30 1", "Sam age 1", "undefined 30 1", "Sam 30 undefined"],
+    "correctIndex": 0,
+    "explanation": "Nested destructuring extracts name and renames age to years; id is taken from the top level. All three variables receive the expected values. The second option mistakes the property name for the variable name.",
+    "tags": ["destructuring", "nested", "rename"]
+  },
+  {
+    "id": "mcq-js-040",
+    "subject": "JavaScript",
+    "topic": "Hoisting",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nfunction test() {\n  console.log(typeof fn);\n  console.log(typeof gn);\n  function fn() {}\n  var gn = function() {};\n}\ntest();\n```",
+    "options": ["function\\nundefined", "function\\nfunction", "undefined\\nundefined", "undefined\\nfunction"],
+    "correctIndex": 0,
+    "explanation": "Function declarations are fully hoisted, so typeof fn is 'function'. The variable gn is hoisted but remains undefined until the assignment runs, so typeof gn is 'undefined'. The second option would apply only if gn were also a function declaration.",
+    "tags": ["hoisting", "function-declaration", "function-expression"]
+  },
+  {
+    "id": "mcq-js-041",
+    "subject": "JavaScript",
+    "topic": "Array methods",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst nums = [1, 2, 3, 4];\nconst sum = nums.reduce((acc, cur) => acc + cur, 0);\nconst product = nums.reduce((acc, cur) => acc * cur);\nconsole.log(sum, product);\n```",
+    "options": ["10 24", "10 0", "0 24", "10 10"],
+    "correctIndex": 0,
+    "explanation": "The first reduce starts with explicit initial value 0 and produces the sum 10. The second reduce has no initial value, so it uses the first element as the accumulator and multiplies the rest, yielding 24. Omitting the initial value for an empty array would throw, but here the array is non-empty.",
+    "tags": ["reduce", "array", "accumulator"]
+  },
+  {
+    "id": "mcq-js-042",
+    "subject": "JavaScript",
+    "topic": "Prototypes",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nfunction Parent() { this.x = 1; }\nParent.prototype.getX = function() { return this.x; };\nfunction Child() { Parent.call(this); this.y = 2; }\nChild.prototype = Object.create(Parent.prototype);\nChild.prototype.constructor = Child;\nconst c = new Child();\nconsole.log(c.getX(), c.y, c instanceof Parent, c instanceof Child);\n```",
+    "options": ["1 2 true true", "undefined 2 true true", "1 2 false true", "1 2 true false"],
+    "correctIndex": 0,
+    "explanation": "Parent.call(this) initializes x on the instance. The prototype chain links Child instances to Parent.prototype, so getX is found and instanceof Parent is true. The constructor property is restored so instanceof Child is also true. The second option would occur if the Parent constructor were not called.",
+    "tags": ["prototypes", "inheritance", "instanceof"]
+  },
+  {
+    "id": "mcq-js-043",
+    "subject": "JavaScript",
+    "topic": "Truthy falsy",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log(Boolean(new Boolean(false)));\nconsole.log(Boolean(new Number(0)));\nconsole.log(Boolean(new String('')));\n```",
+    "options": ["false false false", "true true true", "false true false", "true false true"],
+    "correctIndex": 1,
+    "explanation": "Any object, including Boolean, Number or String wrapper objects, is truthy regardless of the primitive value it wraps. The primitive false, 0 and '' are falsy, which is the common source of the first option.",
+    "tags": ["truthy", "wrapper-objects", "boolean"]
+  },
+  {
+    "id": "mcq-js-044",
+    "subject": "JavaScript",
+    "topic": "Spread rest",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst a = [1, 2];\nconst b = [3, 4];\nconst c = [...a, ...b, 5];\nconsole.log(c);\nconst { x, ...rest } = { x: 10, y: 20, z: 30 };\nconsole.log(x, rest);\n```",
+    "options": [
+      "[1, 2, 3, 4, 5]\\n10 { y: 20, z: 30 }",
+      "[1, 2, 3, 4, 5]\\n10 { x: 10, y: 20, z: 30 }",
+      "[1, 2]\\n10 { y: 20, z: 30 }",
+      "[1, 2, 3, 4, 5]\\nundefined { y: 20, z: 30 }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array spread concatenates the elements. Object rest collects the remaining enumerable own properties after the named ones are extracted. The second option incorrectly includes the extracted property in the rest object.",
+    "tags": ["spread", "rest", "object"]
+  },
+  {
+    "id": "mcq-js-045",
+    "subject": "JavaScript",
+    "topic": "Floating point",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log(0.1 + 0.2);\nconsole.log((0.1 + 0.2).toFixed(2));\nconsole.log(Number.EPSILON > Math.abs(0.1 + 0.2 - 0.3));\n```",
+    "options": [
+      "0.30000000000000004\\n\"0.30\"\\ntrue",
+      "0.3\\n\"0.30\"\\ntrue",
+      "0.30000000000000004\\n\"0.30\"\\nfalse",
+      "0.3\\n0.30\\ntrue"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sum is the classic floating-point approximation 0.30000000000000004. toFixed returns a string rounded to two places. The absolute difference from 0.3 is smaller than Number.EPSILON, so the comparison is true. The second option pretends the addition is exact.",
+    "tags": ["floating-point", "epsilon", "toFixed"]
+  },
+  {
+    "id": "mcq-js-046",
+    "subject": "JavaScript",
+    "topic": "parseInt Number",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log(parseInt('08'));\nconsole.log(parseInt('08', 10));\nconsole.log(parseInt('0x10'));\nconsole.log(Number('0x10'));\n```",
+    "options": ["8\\n8\\n16\\n16", "0\\n8\\n16\\n16", "8\\n8\\n0\\n16", "NaN\\n8\\n16\\n16"],
+    "correctIndex": 0,
+    "explanation": "Modern parseInt treats a leading zero as decimal unless a radix is supplied; both calls therefore yield 8. The 0x prefix is recognized by both parseInt (when no conflicting radix is given) and Number, producing 16. Older octal assumptions lead to the second option.",
+    "tags": ["parseInt", "Number", "radix"]
+  },
+  {
+    "id": "mcq-js-047",
+    "subject": "JavaScript",
+    "topic": "Strict mode",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output under strict mode?\n\n```js\n'use strict';\nfunction f(a, a) {\n  return a;\n}\nconsole.log(f(1, 2));\n```",
+    "options": ["2", "1", "SyntaxError", "undefined"],
+    "correctIndex": 2,
+    "explanation": "Strict mode forbids duplicate parameter names; the function declaration itself is a SyntaxError and never executes. In non-strict mode the second parameter would silently overwrite the first and return 2.",
+    "tags": ["strict-mode", "parameters", "syntax"]
+  },
+  {
+    "id": "mcq-js-048",
+    "subject": "JavaScript",
+    "topic": "Getters setters",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst person = {\n  first: 'Ada',\n  last: 'Lovelace',\n  get full() { return this.first + ' ' + this.last; },\n  set full(v) {\n    const parts = v.split(' ');\n    this.first = parts[0];\n    this.last = parts[1];\n  }\n};\nperson.full = 'Grace Hopper';\nconsole.log(person.first, person.last, person.full);\n```",
+    "options": [
+      "Grace Hopper Grace Hopper",
+      "Ada Lovelace Ada Lovelace",
+      "Grace Hopper Grace Hopper Grace Hopper",
+      "Grace Hopper undefined Grace Hopper"
+    ],
+    "correctIndex": 0,
+    "explanation": "The setter splits the assigned string and updates the two data properties. The subsequent getter reads those updated properties, producing the new full name. Logging three values therefore shows first, last and the computed full name.",
+    "tags": ["getters", "setters", "object"]
+  },
+  {
+    "id": "mcq-js-049",
+    "subject": "JavaScript",
+    "topic": "call apply bind",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nfunction sum(a, b) { return a + b + this.bonus; }\nconst ctx = { bonus: 10 };\nconsole.log(sum.apply(ctx, [3, 4]));\nconsole.log(sum.call(ctx, 3, 4));\n```",
+    "options": ["17\\n17", "7\\n7", "17\\n7", "7\\n17"],
+    "correctIndex": 0,
+    "explanation": "Both apply and call set this to ctx and pass the numeric arguments, so each returns 3+4+10 = 17. apply expects an array of arguments while call expects them listed individually; the numeric result is identical.",
+    "tags": ["apply", "call", "this"]
+  },
+  {
+    "id": "mcq-js-050",
+    "subject": "JavaScript",
+    "topic": "Object.freeze",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst obj = { a: 1, b: { c: 2 } };\nObject.freeze(obj);\nobj.a = 99;\nobj.b.c = 99;\nconsole.log(obj.a, obj.b.c);\n```",
+    "options": ["1 99", "99 99", "1 2", "99 2"],
+    "correctIndex": 0,
+    "explanation": "freeze makes the object's own properties non-writable, so the assignment to a is ignored (non-strict). The nested object b is not frozen, therefore its property c can still be mutated. A deep freeze would be required to protect nested data.",
+    "tags": ["freeze", "shallow", "immutability"]
+  },
+  {
+    "id": "mcq-js-051",
+    "subject": "JavaScript",
+    "topic": "typeof",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log(typeof NaN);\nconsole.log(typeof (() => {}));\nconsole.log(typeof class C {});\nconsole.log(typeof null);\n```",
+    "options": [
+      "number\\nfunction\\nfunction\\nobject",
+      "NaN\\nfunction\\nobject\\nobject",
+      "number\\nobject\\nfunction\\nnull",
+      "number\\nfunction\\nobject\\nobject"
+    ],
+    "correctIndex": 0,
+    "explanation": "NaN is of type number. Arrow functions and class constructors both report typeof 'function'. null still yields the historic 'object'. The second option invents a typeof result for NaN and treats the class as a plain object.",
+    "tags": ["typeof", "NaN", "class", "function"]
+  },
+  {
+    "id": "mcq-js-052",
+    "subject": "JavaScript",
+    "topic": "Async await",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nasync function main() {\n  try {\n    const v = await Promise.reject('fail');\n    console.log(v);\n  } catch (e) {\n    console.log('caught', e);\n  }\n  console.log('after');\n}\nmain();\n```",
+    "options": ["caught fail\\nafter", "fail\\nafter", "caught fail", "after\\ncaught fail"],
+    "correctIndex": 0,
+    "explanation": "await on a rejected promise throws, transferring control to the catch block which logs the reason. Execution then continues after the try/catch, logging 'after'. The rejection never becomes a resolved value.",
+    "tags": ["async", "await", "try-catch", "rejection"]
+  },
+  {
+    "id": "mcq-js-053",
+    "subject": "JavaScript",
+    "topic": "NaN",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconsole.log(NaN == NaN);\nconsole.log(Object.is(NaN, NaN));\nconsole.log(Number.isNaN(NaN));\nconsole.log(Number.isNaN('NaN'));\n```",
+    "options": [
+      "false\\ntrue\\ntrue\\nfalse",
+      "true\\ntrue\\ntrue\\nfalse",
+      "false\\nfalse\\ntrue\\nfalse",
+      "false\\ntrue\\ntrue\\ntrue"
+    ],
+    "correctIndex": 0,
+    "explanation": "The equality operators always return false for NaN. Object.is and Number.isNaN both correctly identify NaN. Number.isNaN does not coerce, so the string 'NaN' yields false. The second option assumes ordinary equality works for NaN.",
+    "tags": ["NaN", "Object.is", "Number.isNaN"]
+  },
+  {
+    "id": "mcq-js-054",
+    "subject": "JavaScript",
+    "topic": "Generators",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nfunction* range(start, end) {\n  for (let i = start; i <= end; i++) yield i;\n}\nconst it = range(1, 3);\nconsole.log([...it]);\nconsole.log(it.next());\n```",
+    "options": [
+      "[1, 2, 3]\\n{ value: undefined, done: true }",
+      "[1, 2, 3]\\n{ value: 1, done: false }",
+      "[1, 2, 3]\\n{ value: 4, done: true }",
+      "1 2 3\\n{ value: undefined, done: true }"
+    ],
+    "correctIndex": 0,
+    "explanation": "The spread operator exhausts the generator, collecting every yielded value. After exhaustion the iterator is done, so a subsequent next() returns { value: undefined, done: true }. Generators cannot be rewound.",
+    "tags": ["generators", "iterator", "spread"]
+  },
+  {
+    "id": "mcq-js-055",
+    "subject": "JavaScript",
+    "topic": "Map Set",
+    "difficulty": "Medium",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst m = new Map();\nm.set('a', 1);\nm.set({ id: 1 }, 2);\nconsole.log(m.size);\nconsole.log(m.get('a'));\nconsole.log(m.get({ id: 1 }));\n```",
+    "options": ["2\\n1\\n2", "2\\n1\\nundefined", "1\\n1\\nundefined", "2\\nundefined\\n2"],
+    "correctIndex": 1,
+    "explanation": "Map uses reference equality for object keys. The object used in get is a different instance from the one used in set, so the lookup returns undefined even though the size is 2 and the string key works. A retained reference to the original object key would be required.",
+    "tags": ["map", "object-keys", "reference"]
+  },
+  {
+    "id": "mcq-js-056",
+    "subject": "JavaScript",
+    "topic": "Currying",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst multiply = a => b => c => a * b * c;\nconsole.log(multiply(2)(3)(4));\nconst double = multiply(2);\nconsole.log(double(5)(6));\n```",
+    "options": ["24\\n60", "24\\n30", "9\\n60", "24\\n11"],
+    "correctIndex": 0,
+    "explanation": "Each arrow function returns the next function until all three arguments are supplied. 2*3*4 yields 24. Partial application of the first argument produces a function that still expects the remaining two, giving 2*5*6 = 60.",
+    "tags": ["currying", "partial-application"]
+  },
+  {
+    "id": "mcq-js-057",
+    "subject": "JavaScript",
+    "topic": "IIFE",
+    "difficulty": "Easy",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nvar x = 1;\n(function() {\n  var x = 2;\n  console.log(x);\n})();\nconsole.log(x);\n```",
+    "options": ["2\\n1", "1\\n1", "2\\n2", "1\\n2"],
+    "correctIndex": 0,
+    "explanation": "The IIFE creates its own scope, so the inner var x shadows the outer one and logs 2. After the IIFE finishes, the outer x remains 1. Without the inner var the assignment would have mutated the outer variable.",
+    "tags": ["iife", "scope", "var"]
+  },
+  {
+    "id": "mcq-js-058",
+    "subject": "JavaScript",
+    "topic": "Shallow deep copy",
+    "difficulty": "Hard",
+    "type": "output",
+    "question": "What is the output?\n\n```js\nconst original = [{ n: 1 }, { n: 2 }];\nconst copy = original.slice();\ncopy[0].n = 99;\ncopy.push({ n: 3 });\nconsole.log(original[0].n, original.length, copy.length);\n```",
+    "options": ["99 2 3", "1 2 3", "99 3 3", "1 2 2"],
+    "correctIndex": 0,
+    "explanation": "slice produces a shallow copy: the array itself is new, but the objects inside are shared references. Mutating the object at index 0 therefore affects original. push only modifies the copy, so lengths differ. A deep clone would have kept original[0].n equal to 1.",
+    "tags": ["shallow-copy", "slice", "array"]
+  },
+  {
+    "id": "mcq-js-059",
+    "subject": "JavaScript",
+    "topic": "Event bubbling",
+    "difficulty": "Medium",
+    "type": "concept",
+    "question": "A click listener is registered on a parent element with the capture flag set to true, and another listener is registered on a child element with the default (bubble) phase. When the child is clicked, which order of execution is correct?",
+    "options": [
+      "Child listener first, then parent listener",
+      "Parent listener first (capture), then child listener (target/bubble)",
+      "Only the child listener runs because capture is ignored for clicks",
+      "Both run simultaneously in an unspecified order"
+    ],
+    "correctIndex": 1,
+    "explanation": "The capture phase travels from the root toward the target, so the parent's capture listener fires first. After the target phase the bubble phase travels outward; the child's bubble listener therefore runs after the parent's capture listener.",
+    "tags": ["events", "capturing", "bubbling"]
+  },
+  {
+    "id": "mcq-js-060",
+    "subject": "JavaScript",
+    "topic": "localStorage cookies",
+    "difficulty": "Easy",
+    "type": "concept",
+    "question": "Which statement correctly contrasts localStorage and sessionStorage?",
+    "options": [
+      "Both survive browser restarts; localStorage is origin-scoped while sessionStorage is tab-scoped",
+      "localStorage persists across browser sessions and is shared among tabs of the same origin; sessionStorage lasts only for the duration of the page session and is isolated per tab",
+      "sessionStorage can store larger values than localStorage and is automatically sent to the server",
+      "localStorage is cleared when the tab is closed while sessionStorage is permanent"
+    ],
+    "correctIndex": 1,
+    "explanation": "localStorage data remains until explicitly cleared and is visible to all tabs of the origin. sessionStorage is tied to the lifetime of the top-level browsing context (roughly the tab) and is not shared. Neither is sent automatically with HTTP requests.",
+    "tags": ["localstorage", "sessionstorage", "storage"]
+  }
+]
