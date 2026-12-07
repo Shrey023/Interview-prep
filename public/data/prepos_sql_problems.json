@@ -1,0 +1,884 @@
+{
+ "meta": {
+  "name": "PrepOS SQL practice bank",
+  "generated": "2026-12-07",
+  "counts": {
+   "leetcodeSql50": 50,
+   "classicQueries": 26,
+   "theory": 18
+  },
+  "notes": [
+   "leetcodeSql50 follows LeetCode's free 'Top SQL 50' study plan (7 groups, 50 problems).",
+   "classicQueries are the patterns that recur in SQL interviews: Nth highest, top-N per group, duplicates, anti-joins, running totals, LAG, gaps and islands.",
+   "23 of the 26 classicQueries solutions were executed in SQLite against sample data and returned correct results. The other 3 (month-over-month, orders per year/month, login streaks) use PostgreSQL date syntax; their logic was checked with a SQLite equivalent but the exact PostgreSQL text was not run. MySQL differences are in each note. Re-test on your own database.",
+   "url is built from slug. If a link 404s, search the LC number on leetcode.com/problemset."
+  ],
+  "appDefaults": {
+   "status": "todo",
+   "attempts": 0,
+   "notes": "",
+   "bookmarked": false
+  }
+ },
+ "sampleSchema": "-- Run in SQLite / PostgreSQL / MySQL 8 (dialect notes are on each question)\nCREATE TABLE departments (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE employees (id INT PRIMARY KEY, name VARCHAR(50), dept_id INT, salary INT, manager_id INT, hire_date DATE);\nCREATE TABLE customers (id INT PRIMARY KEY, name VARCHAR(50), email VARCHAR(100));\nCREATE TABLE orders (id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(20));\nCREATE TABLE logins (user_id INT, login_date DATE);\nCREATE TABLE logs (id INT PRIMARY KEY, num INT);",
+ "leetcodeSql50": [
+  {
+   "id": "lcsql-1757",
+   "lc": 1757,
+   "title": "Recyclable and Low Fat Products",
+   "slug": "recyclable-and-low-fat-products",
+   "difficulty": "Easy",
+   "group": "Select",
+   "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/"
+  },
+  {
+   "id": "lcsql-584",
+   "lc": 584,
+   "title": "Find Customer Referee",
+   "slug": "find-customer-referee",
+   "difficulty": "Easy",
+   "group": "Select",
+   "url": "https://leetcode.com/problems/find-customer-referee/"
+  },
+  {
+   "id": "lcsql-595",
+   "lc": 595,
+   "title": "Big Countries",
+   "slug": "big-countries",
+   "difficulty": "Easy",
+   "group": "Select",
+   "url": "https://leetcode.com/problems/big-countries/"
+  },
+  {
+   "id": "lcsql-1148",
+   "lc": 1148,
+   "title": "Article Views I",
+   "slug": "article-views-i",
+   "difficulty": "Easy",
+   "group": "Select",
+   "url": "https://leetcode.com/problems/article-views-i/"
+  },
+  {
+   "id": "lcsql-1683",
+   "lc": 1683,
+   "title": "Invalid Tweets",
+   "slug": "invalid-tweets",
+   "difficulty": "Easy",
+   "group": "Select",
+   "url": "https://leetcode.com/problems/invalid-tweets/"
+  },
+  {
+   "id": "lcsql-1378",
+   "lc": 1378,
+   "title": "Replace Employee ID With The Unique Identifier",
+   "slug": "replace-employee-id-with-the-unique-identifier",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/"
+  },
+  {
+   "id": "lcsql-1068",
+   "lc": 1068,
+   "title": "Product Sales Analysis I",
+   "slug": "product-sales-analysis-i",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/product-sales-analysis-i/"
+  },
+  {
+   "id": "lcsql-1581",
+   "lc": 1581,
+   "title": "Customer Who Visited but Did Not Make Any Transactions",
+   "slug": "customer-who-visited-but-did-not-make-any-transactions",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/"
+  },
+  {
+   "id": "lcsql-197",
+   "lc": 197,
+   "title": "Rising Temperature",
+   "slug": "rising-temperature",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/rising-temperature/"
+  },
+  {
+   "id": "lcsql-1661",
+   "lc": 1661,
+   "title": "Average Time of Process per Machine",
+   "slug": "average-time-of-process-per-machine",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/average-time-of-process-per-machine/"
+  },
+  {
+   "id": "lcsql-577",
+   "lc": 577,
+   "title": "Employee Bonus",
+   "slug": "employee-bonus",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/employee-bonus/"
+  },
+  {
+   "id": "lcsql-1280",
+   "lc": 1280,
+   "title": "Students and Examinations",
+   "slug": "students-and-examinations",
+   "difficulty": "Easy",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/students-and-examinations/"
+  },
+  {
+   "id": "lcsql-570",
+   "lc": 570,
+   "title": "Managers with at Least 5 Direct Reports",
+   "slug": "managers-with-at-least-5-direct-reports",
+   "difficulty": "Medium",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/"
+  },
+  {
+   "id": "lcsql-1934",
+   "lc": 1934,
+   "title": "Confirmation Rate",
+   "slug": "confirmation-rate",
+   "difficulty": "Medium",
+   "group": "Basic Joins",
+   "url": "https://leetcode.com/problems/confirmation-rate/"
+  },
+  {
+   "id": "lcsql-620",
+   "lc": 620,
+   "title": "Not Boring Movies",
+   "slug": "not-boring-movies",
+   "difficulty": "Easy",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/not-boring-movies/"
+  },
+  {
+   "id": "lcsql-1251",
+   "lc": 1251,
+   "title": "Average Selling Price",
+   "slug": "average-selling-price",
+   "difficulty": "Easy",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/average-selling-price/"
+  },
+  {
+   "id": "lcsql-1075",
+   "lc": 1075,
+   "title": "Project Employees I",
+   "slug": "project-employees-i",
+   "difficulty": "Easy",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/project-employees-i/"
+  },
+  {
+   "id": "lcsql-1633",
+   "lc": 1633,
+   "title": "Percentage of Users Attended a Contest",
+   "slug": "percentage-of-users-attended-a-contest",
+   "difficulty": "Easy",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/percentage-of-users-attended-a-contest/"
+  },
+  {
+   "id": "lcsql-1211",
+   "lc": 1211,
+   "title": "Queries Quality and Percentage",
+   "slug": "queries-quality-and-percentage",
+   "difficulty": "Easy",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/queries-quality-and-percentage/"
+  },
+  {
+   "id": "lcsql-1193",
+   "lc": 1193,
+   "title": "Monthly Transactions I",
+   "slug": "monthly-transactions-i",
+   "difficulty": "Medium",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/monthly-transactions-i/"
+  },
+  {
+   "id": "lcsql-1174",
+   "lc": 1174,
+   "title": "Immediate Food Delivery II",
+   "slug": "immediate-food-delivery-ii",
+   "difficulty": "Medium",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/immediate-food-delivery-ii/"
+  },
+  {
+   "id": "lcsql-550",
+   "lc": 550,
+   "title": "Game Play Analysis IV",
+   "slug": "game-play-analysis-iv",
+   "difficulty": "Medium",
+   "group": "Basic Aggregate Functions",
+   "url": "https://leetcode.com/problems/game-play-analysis-iv/"
+  },
+  {
+   "id": "lcsql-2356",
+   "lc": 2356,
+   "title": "Number of Unique Subjects Taught by Each Teacher",
+   "slug": "number-of-unique-subjects-taught-by-each-teacher",
+   "difficulty": "Easy",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/"
+  },
+  {
+   "id": "lcsql-1141",
+   "lc": 1141,
+   "title": "User Activity for the Past 30 Days I",
+   "slug": "user-activity-for-the-past-30-days-i",
+   "difficulty": "Easy",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/user-activity-for-the-past-30-days-i/"
+  },
+  {
+   "id": "lcsql-1070",
+   "lc": 1070,
+   "title": "Product Sales Analysis III",
+   "slug": "product-sales-analysis-iii",
+   "difficulty": "Medium",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/product-sales-analysis-iii/"
+  },
+  {
+   "id": "lcsql-596",
+   "lc": 596,
+   "title": "Classes More Than 5 Students",
+   "slug": "classes-more-than-5-students",
+   "difficulty": "Easy",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/classes-more-than-5-students/"
+  },
+  {
+   "id": "lcsql-1729",
+   "lc": 1729,
+   "title": "Find Followers Count",
+   "slug": "find-followers-count",
+   "difficulty": "Easy",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/find-followers-count/"
+  },
+  {
+   "id": "lcsql-619",
+   "lc": 619,
+   "title": "Biggest Single Number",
+   "slug": "biggest-single-number",
+   "difficulty": "Easy",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/biggest-single-number/"
+  },
+  {
+   "id": "lcsql-1045",
+   "lc": 1045,
+   "title": "Customers Who Bought All Products",
+   "slug": "customers-who-bought-all-products",
+   "difficulty": "Medium",
+   "group": "Sorting and Grouping",
+   "url": "https://leetcode.com/problems/customers-who-bought-all-products/"
+  },
+  {
+   "id": "lcsql-1731",
+   "lc": 1731,
+   "title": "The Number of Employees Which Report to Each Employee",
+   "slug": "the-number-of-employees-which-report-to-each-employee",
+   "difficulty": "Easy",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/"
+  },
+  {
+   "id": "lcsql-1789",
+   "lc": 1789,
+   "title": "Primary Department for Each Employee",
+   "slug": "primary-department-for-each-employee",
+   "difficulty": "Easy",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/primary-department-for-each-employee/"
+  },
+  {
+   "id": "lcsql-610",
+   "lc": 610,
+   "title": "Triangle Judgement",
+   "slug": "triangle-judgement",
+   "difficulty": "Easy",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/triangle-judgement/"
+  },
+  {
+   "id": "lcsql-180",
+   "lc": 180,
+   "title": "Consecutive Numbers",
+   "slug": "consecutive-numbers",
+   "difficulty": "Medium",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/consecutive-numbers/"
+  },
+  {
+   "id": "lcsql-1164",
+   "lc": 1164,
+   "title": "Product Price at a Given Date",
+   "slug": "product-price-at-a-given-date",
+   "difficulty": "Medium",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/product-price-at-a-given-date/"
+  },
+  {
+   "id": "lcsql-1204",
+   "lc": 1204,
+   "title": "Last Person to Fit in the Bus",
+   "slug": "last-person-to-fit-in-the-bus",
+   "difficulty": "Medium",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/"
+  },
+  {
+   "id": "lcsql-1907",
+   "lc": 1907,
+   "title": "Count Salary Categories",
+   "slug": "count-salary-categories",
+   "difficulty": "Medium",
+   "group": "Advanced Select and Joins",
+   "url": "https://leetcode.com/problems/count-salary-categories/"
+  },
+  {
+   "id": "lcsql-1978",
+   "lc": 1978,
+   "title": "Employees Whose Manager Left the Company",
+   "slug": "employees-whose-manager-left-the-company",
+   "difficulty": "Easy",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/employees-whose-manager-left-the-company/"
+  },
+  {
+   "id": "lcsql-626",
+   "lc": 626,
+   "title": "Exchange Seats",
+   "slug": "exchange-seats",
+   "difficulty": "Medium",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/exchange-seats/"
+  },
+  {
+   "id": "lcsql-1341",
+   "lc": 1341,
+   "title": "Movie Rating",
+   "slug": "movie-rating",
+   "difficulty": "Medium",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/movie-rating/"
+  },
+  {
+   "id": "lcsql-1321",
+   "lc": 1321,
+   "title": "Restaurant Growth",
+   "slug": "restaurant-growth",
+   "difficulty": "Medium",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/restaurant-growth/"
+  },
+  {
+   "id": "lcsql-602",
+   "lc": 602,
+   "title": "Friend Requests II: Who Has the Most Friends",
+   "slug": "friend-requests-ii-who-has-the-most-friends",
+   "difficulty": "Medium",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/"
+  },
+  {
+   "id": "lcsql-585",
+   "lc": 585,
+   "title": "Investments in 2016",
+   "slug": "investments-in-2016",
+   "difficulty": "Medium",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/investments-in-2016/"
+  },
+  {
+   "id": "lcsql-185",
+   "lc": 185,
+   "title": "Department Top Three Salaries",
+   "slug": "department-top-three-salaries",
+   "difficulty": "Hard",
+   "group": "Subqueries",
+   "url": "https://leetcode.com/problems/department-top-three-salaries/"
+  },
+  {
+   "id": "lcsql-1667",
+   "lc": 1667,
+   "title": "Fix Names in a Table",
+   "slug": "fix-names-in-a-table",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/fix-names-in-a-table/"
+  },
+  {
+   "id": "lcsql-1527",
+   "lc": 1527,
+   "title": "Patients With a Condition",
+   "slug": "patients-with-a-condition",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/patients-with-a-condition/"
+  },
+  {
+   "id": "lcsql-196",
+   "lc": 196,
+   "title": "Delete Duplicate Emails",
+   "slug": "delete-duplicate-emails",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/delete-duplicate-emails/"
+  },
+  {
+   "id": "lcsql-176",
+   "lc": 176,
+   "title": "Second Highest Salary",
+   "slug": "second-highest-salary",
+   "difficulty": "Medium",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/second-highest-salary/"
+  },
+  {
+   "id": "lcsql-1484",
+   "lc": 1484,
+   "title": "Group Sold Products By The Date",
+   "slug": "group-sold-products-by-the-date",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/group-sold-products-by-the-date/"
+  },
+  {
+   "id": "lcsql-1327",
+   "lc": 1327,
+   "title": "List the Products Ordered in a Period",
+   "slug": "list-the-products-ordered-in-a-period",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/list-the-products-ordered-in-a-period/"
+  },
+  {
+   "id": "lcsql-1517",
+   "lc": 1517,
+   "title": "Find Users With Valid E-Mails",
+   "slug": "find-users-with-valid-e-mails",
+   "difficulty": "Easy",
+   "group": "Advanced String Functions / Regex / Clause",
+   "url": "https://leetcode.com/problems/find-users-with-valid-e-mails/"
+  }
+ ],
+ "classicQueries": [
+  {
+   "id": "q1",
+   "title": "Second highest salary",
+   "difficulty": "Easy",
+   "concepts": [
+    "subquery",
+    "MAX"
+   ],
+   "question": "Find the second highest distinct salary in employees. Return NULL if there is none.",
+   "solution": "SELECT MAX(salary) AS second_highest\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);",
+   "note": "MAX over an empty set returns NULL, so the 'no second salary' case is handled. Follow-up: do it with DENSE_RANK."
+  },
+  {
+   "id": "q2",
+   "title": "Nth highest salary",
+   "difficulty": "Medium",
+   "concepts": [
+    "DENSE_RANK",
+    "window function"
+   ],
+   "question": "Find the 3rd highest distinct salary (generalise to N).",
+   "solution": "SELECT DISTINCT salary\nFROM (\n  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n  FROM employees\n) t\nWHERE rnk = 3;",
+   "note": "Use DENSE_RANK so ties do not skip ranks. If no row qualifies this returns an empty set, not NULL."
+  },
+  {
+   "id": "q3",
+   "title": "Highest-paid employee in each department",
+   "difficulty": "Medium",
+   "concepts": [
+    "window function",
+    "PARTITION BY",
+    "JOIN"
+   ],
+   "question": "List the top earner(s) of every department with department name.",
+   "solution": "SELECT d.name AS department, e.name, e.salary\nFROM (\n  SELECT *, RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk\n  FROM employees\n) e\nJOIN departments d ON d.id = e.dept_id\nWHERE e.rnk = 1;",
+   "note": "RANK keeps all tied top earners. Use ROW_NUMBER if you want exactly one."
+  },
+  {
+   "id": "q4",
+   "title": "Top 3 salaries in each department",
+   "difficulty": "Hard",
+   "concepts": [
+    "DENSE_RANK",
+    "PARTITION BY"
+   ],
+   "question": "Return employees who are in the top 3 distinct salaries of their department.",
+   "solution": "SELECT d.name AS department, e.name, e.salary\nFROM (\n  SELECT *, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk\n  FROM employees\n) e\nJOIN departments d ON d.id = e.dept_id\nWHERE e.rnk <= 3\nORDER BY d.name, e.salary DESC;",
+   "note": "Same idea as LeetCode 185."
+  },
+  {
+   "id": "q5",
+   "title": "Find duplicate emails",
+   "difficulty": "Easy",
+   "concepts": [
+    "GROUP BY",
+    "HAVING"
+   ],
+   "question": "Find email addresses that appear more than once in customers.",
+   "solution": "SELECT email, COUNT(*) AS cnt\nFROM customers\nGROUP BY email\nHAVING COUNT(*) > 1;",
+   "note": ""
+  },
+  {
+   "id": "q6",
+   "title": "Delete duplicates, keep the lowest id",
+   "difficulty": "Medium",
+   "concepts": [
+    "ROW_NUMBER",
+    "DELETE"
+   ],
+   "question": "Delete duplicate customers by email, keeping the row with the smallest id.",
+   "solution": "DELETE FROM customers\nWHERE id IN (\n  SELECT id FROM (\n    SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) AS rn\n    FROM customers\n  ) t\n  WHERE rn > 1\n);",
+   "note": "The derived table avoids MySQL's 'cannot select from the table you are deleting from' error. Always SELECT first to preview."
+  },
+  {
+   "id": "q7",
+   "title": "Employees earning more than their manager",
+   "difficulty": "Easy",
+   "concepts": [
+    "self join"
+   ],
+   "question": "Find employees whose salary is higher than their manager's.",
+   "solution": "SELECT e.name\nFROM employees e\nJOIN employees m ON e.manager_id = m.id\nWHERE e.salary > m.salary;",
+   "note": ""
+  },
+  {
+   "id": "q8",
+   "title": "Employees with their manager's name (including those with none)",
+   "difficulty": "Easy",
+   "concepts": [
+    "self join",
+    "LEFT JOIN"
+   ],
+   "question": "List every employee with manager name; show NULL for the top boss.",
+   "solution": "SELECT e.name AS employee, m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.id;",
+   "note": ""
+  },
+  {
+   "id": "q9",
+   "title": "Customers who never placed an order",
+   "difficulty": "Easy",
+   "concepts": [
+    "LEFT JOIN",
+    "IS NULL",
+    "anti-join"
+   ],
+   "question": "Find customers with no orders.",
+   "solution": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;",
+   "note": "Alternative: WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id). Avoid NOT IN if the subquery column can be NULL."
+  },
+  {
+   "id": "q10",
+   "title": "Departments with no employees / employee count per department including zero",
+   "difficulty": "Easy",
+   "concepts": [
+    "LEFT JOIN",
+    "COUNT(col)"
+   ],
+   "question": "Show each department with its employee count, including departments with 0.",
+   "solution": "SELECT d.name, COUNT(e.id) AS employee_count\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nGROUP BY d.id, d.name;",
+   "note": "COUNT(e.id) ignores NULLs, so empty departments give 0. COUNT(*) would wrongly give 1."
+  },
+  {
+   "id": "q11",
+   "title": "Employees above company average salary",
+   "difficulty": "Easy",
+   "concepts": [
+    "subquery",
+    "AVG"
+   ],
+   "question": "Find employees earning more than the overall average.",
+   "solution": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+   "note": ""
+  },
+  {
+   "id": "q12",
+   "title": "Employees above their department average",
+   "difficulty": "Medium",
+   "concepts": [
+    "JOIN with aggregate",
+    "correlated subquery"
+   ],
+   "question": "Find employees earning more than their own department's average.",
+   "solution": "SELECT e.name, e.dept_id, e.salary\nFROM employees e\nJOIN (\n  SELECT dept_id, AVG(salary) AS avg_sal\n  FROM employees\n  GROUP BY dept_id\n) x ON x.dept_id = e.dept_id\nWHERE e.salary > x.avg_sal;",
+   "note": "Window alternative: AVG(salary) OVER (PARTITION BY dept_id) in a subquery, then filter."
+  },
+  {
+   "id": "q13",
+   "title": "Departments whose average salary exceeds 50,000",
+   "difficulty": "Easy",
+   "concepts": [
+    "GROUP BY",
+    "HAVING"
+   ],
+   "question": "List departments with average salary > 50000.",
+   "solution": "SELECT dept_id, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY dept_id\nHAVING AVG(salary) > 50000;",
+   "note": ""
+  },
+  {
+   "id": "q14",
+   "title": "Latest order per customer",
+   "difficulty": "Medium",
+   "concepts": [
+    "ROW_NUMBER",
+    "top-1-per-group"
+   ],
+   "question": "Return the most recent order for each customer.",
+   "solution": "SELECT *\nFROM (\n  SELECT o.*, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC, id DESC) AS rn\n  FROM orders o\n) t\nWHERE rn = 1;",
+   "note": "Change rn = 2 for the second most recent. Plain GROUP BY + MAX(order_date) loses the other columns."
+  },
+  {
+   "id": "q15",
+   "title": "Top customer by total spend (handle ties)",
+   "difficulty": "Medium",
+   "concepts": [
+    "RANK",
+    "aggregate + window"
+   ],
+   "question": "Find the customer(s) with the highest total order amount.",
+   "solution": "SELECT customer_id, total\nFROM (\n  SELECT customer_id, SUM(amount) AS total,\n         RANK() OVER (ORDER BY SUM(amount) DESC) AS rnk\n  FROM orders\n  GROUP BY customer_id\n) t\nWHERE rnk = 1;",
+   "note": "ORDER BY ... LIMIT 1 would silently drop ties."
+  },
+  {
+   "id": "q16",
+   "title": "Running total of order amount",
+   "difficulty": "Medium",
+   "concepts": [
+    "SUM OVER",
+    "window frame"
+   ],
+   "question": "Show each order with a running total by date.",
+   "solution": "SELECT id, order_date, amount,\n       SUM(amount) OVER (\n         ORDER BY order_date, id\n         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_total\nFROM orders;",
+   "note": "Adding id to ORDER BY makes the order deterministic when dates tie."
+  },
+  {
+   "id": "q17",
+   "title": "Month-over-month revenue change",
+   "difficulty": "Medium",
+   "concepts": [
+    "LAG",
+    "CTE",
+    "date truncation"
+   ],
+   "question": "For each month, show revenue and the change vs the previous month.",
+   "solution": "WITH m AS (\n  SELECT DATE_TRUNC('month', order_date) AS month, SUM(amount) AS revenue\n  FROM orders\n  GROUP BY 1\n)\nSELECT month, revenue,\n       revenue - LAG(revenue) OVER (ORDER BY month) AS change\nFROM m\nORDER BY month;",
+   "note": "PostgreSQL syntax. MySQL: use DATE_FORMAT(order_date, '%Y-%m-01') instead of DATE_TRUNC. First row's change is NULL."
+  },
+  {
+   "id": "q18",
+   "title": "Orders per year and month",
+   "difficulty": "Easy",
+   "concepts": [
+    "EXTRACT",
+    "GROUP BY"
+   ],
+   "question": "Count orders for every year-month.",
+   "solution": "SELECT EXTRACT(YEAR FROM order_date) AS yr,\n       EXTRACT(MONTH FROM order_date) AS mo,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY 1, 2\nORDER BY 1, 2;",
+   "note": ""
+  },
+  {
+   "id": "q19",
+   "title": "Each department's share of total payroll",
+   "difficulty": "Medium",
+   "concepts": [
+    "window over aggregate"
+   ],
+   "question": "Show each department's payroll as a percentage of the company total.",
+   "solution": "SELECT dept_id,\n       SUM(salary) AS payroll,\n       ROUND(SUM(salary) * 100.0 / SUM(SUM(salary)) OVER (), 2) AS pct\nFROM employees\nGROUP BY dept_id;",
+   "note": "SUM(SUM(salary)) OVER () nests an aggregate inside a window after GROUP BY."
+  },
+  {
+   "id": "q20",
+   "title": "Pivot: order totals by status per customer",
+   "difficulty": "Medium",
+   "concepts": [
+    "conditional aggregation",
+    "CASE"
+   ],
+   "question": "One row per customer with columns for completed and cancelled amounts.",
+   "solution": "SELECT customer_id,\n       SUM(CASE WHEN status = 'completed' THEN amount ELSE 0 END) AS completed_amt,\n       SUM(CASE WHEN status = 'cancelled' THEN amount ELSE 0 END) AS cancelled_amt\nFROM orders\nGROUP BY customer_id;",
+   "note": ""
+  },
+  {
+   "id": "q21",
+   "title": "Median salary",
+   "difficulty": "Hard",
+   "concepts": [
+    "ROW_NUMBER",
+    "COUNT OVER",
+    "median"
+   ],
+   "question": "Find the median salary without a built-in median function.",
+   "solution": "WITH r AS (\n  SELECT salary,\n         ROW_NUMBER() OVER (ORDER BY salary) AS rn,\n         COUNT(*) OVER () AS cnt\n  FROM employees\n)\nSELECT AVG(salary) AS median_salary\nFROM r\nWHERE rn IN (FLOOR((cnt + 1) / 2.0), FLOOR((cnt + 2) / 2.0));",
+   "note": "For an odd count both expressions give the same row; for an even count they give the two middle rows. PostgreSQL shortcut: PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)."
+  },
+  {
+   "id": "q22",
+   "title": "Top 10% earners",
+   "difficulty": "Medium",
+   "concepts": [
+    "NTILE"
+   ],
+   "question": "Find employees in the top 10% by salary.",
+   "solution": "SELECT name, salary\nFROM (\n  SELECT name, salary, NTILE(10) OVER (ORDER BY salary DESC) AS bucket\n  FROM employees\n) t\nWHERE bucket = 1;",
+   "note": ""
+  },
+  {
+   "id": "q23",
+   "title": "Numbers that appear at least 3 times in a row",
+   "difficulty": "Medium",
+   "concepts": [
+    "self join",
+    "consecutive rows"
+   ],
+   "question": "From logs(id, num), find numbers that appear 3 consecutive times (LeetCode 180).",
+   "solution": "SELECT DISTINCT l1.num AS consecutive_num\nFROM logs l1\nJOIN logs l2 ON l2.id = l1.id + 1 AND l2.num = l1.num\nJOIN logs l3 ON l3.id = l1.id + 2 AND l3.num = l1.num;",
+   "note": "Window version: compare num with LAG(num,1) and LAG(num,2)."
+  },
+  {
+   "id": "q24",
+   "title": "Longest consecutive login streak per user (gaps and islands)",
+   "difficulty": "Hard",
+   "concepts": [
+    "gaps and islands",
+    "ROW_NUMBER",
+    "date arithmetic"
+   ],
+   "question": "For each user find consecutive-day login streaks and their lengths.",
+   "solution": "WITH d AS (\n  SELECT DISTINCT user_id, login_date FROM logins\n), g AS (\n  SELECT user_id, login_date,\n         login_date - CAST(ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) AS INT) AS grp\n  FROM d\n)\nSELECT user_id, MIN(login_date) AS streak_start, MAX(login_date) AS streak_end, COUNT(*) AS streak_days\nFROM g\nGROUP BY user_id, grp\nORDER BY streak_days DESC;",
+   "note": "PostgreSQL date arithmetic. MySQL: DATE_SUB(login_date, INTERVAL rn DAY). Consecutive dates minus a consecutive row number give a constant, which identifies each island."
+  },
+  {
+   "id": "q25",
+   "title": "Find missing ids (gaps) in a sequence",
+   "difficulty": "Medium",
+   "concepts": [
+    "self join",
+    "anti-join"
+   ],
+   "question": "Find where gaps start in employees.id.",
+   "solution": "SELECT t.id + 1 AS gap_starts_at\nFROM employees t\nLEFT JOIN employees n ON n.id = t.id + 1\nWHERE n.id IS NULL\n  AND t.id < (SELECT MAX(id) FROM employees);",
+   "note": ""
+  },
+  {
+   "id": "q26",
+   "title": "Pairs of employees in the same department",
+   "difficulty": "Medium",
+   "concepts": [
+    "self join",
+    "avoid mirrored pairs"
+   ],
+   "question": "List every unique pair of colleagues.",
+   "solution": "SELECT a.name AS emp1, b.name AS emp2, a.dept_id\nFROM employees a\nJOIN employees b ON a.dept_id = b.dept_id AND a.id < b.id;",
+   "note": "a.id < b.id removes self-pairs and mirrored duplicates."
+  }
+ ],
+ "theory": [
+  {
+   "id": "c1",
+   "question": "WHERE vs HAVING",
+   "answer": "WHERE filters rows before grouping and cannot use aggregates. HAVING filters groups after GROUP BY and can use aggregates."
+  },
+  {
+   "id": "c2",
+   "question": "Logical order of execution of a SELECT",
+   "answer": "FROM/JOIN, WHERE, GROUP BY, HAVING, window functions, SELECT, DISTINCT, ORDER BY, LIMIT. This is why you cannot use a SELECT alias in WHERE."
+  },
+  {
+   "id": "c3",
+   "question": "INNER vs LEFT vs RIGHT vs FULL OUTER JOIN",
+   "answer": "INNER keeps matches only. LEFT keeps all left rows (NULLs for no match). RIGHT is the mirror. FULL keeps all rows from both. Filtering the right table in WHERE turns a LEFT JOIN into an INNER JOIN; put that condition in ON."
+  },
+  {
+   "id": "c4",
+   "question": "UNION vs UNION ALL",
+   "answer": "UNION removes duplicate rows (extra sort/hash work). UNION ALL keeps all rows and is faster. Both need the same column count and compatible types."
+  },
+  {
+   "id": "c5",
+   "question": "DELETE vs TRUNCATE vs DROP",
+   "answer": "DELETE removes selected rows, is logged per row, fires triggers and can be rolled back. TRUNCATE removes all rows quickly and resets identity (rollback support depends on the DB). DROP removes the table itself."
+  },
+  {
+   "id": "c6",
+   "question": "Primary key vs unique key vs foreign key",
+   "answer": "Primary key: unique and NOT NULL, one per table. Unique key: unique, may allow NULL, many per table. Foreign key: references a key in another table to enforce referential integrity."
+  },
+  {
+   "id": "c7",
+   "question": "COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)",
+   "answer": "COUNT(*) counts rows. COUNT(col) counts non-NULL values. COUNT(DISTINCT col) counts distinct non-NULL values."
+  },
+  {
+   "id": "c8",
+   "question": "How does NULL behave?",
+   "answer": "NULL means unknown. NULL = NULL is not true, so use IS NULL. Aggregates (except COUNT(*)) ignore NULL. Use COALESCE to substitute defaults. NOT IN with a NULL in the list returns no rows."
+  },
+  {
+   "id": "c9",
+   "question": "ROW_NUMBER vs RANK vs DENSE_RANK",
+   "answer": "ROW_NUMBER gives unique sequential numbers. RANK gives ties the same rank and skips the next (1,1,3). DENSE_RANK gives ties the same rank without gaps (1,1,2)."
+  },
+  {
+   "id": "c10",
+   "question": "GROUP BY vs window function (PARTITION BY)",
+   "answer": "GROUP BY collapses rows to one per group. A window function computes per-partition values while keeping every row."
+  },
+  {
+   "id": "c11",
+   "question": "CTE vs subquery vs view vs temp table",
+   "answer": "A CTE names a subquery for readability and recursion within one statement. A subquery is inline. A view is a saved query. A temp table physically stores intermediate data for the session."
+  },
+  {
+   "id": "c12",
+   "question": "Correlated vs non-correlated subquery",
+   "answer": "A non-correlated subquery runs independently once. A correlated subquery references the outer query and is conceptually run per outer row, so it can be slow; often rewritable as a JOIN or window."
+  },
+  {
+   "id": "c13",
+   "question": "EXISTS vs IN",
+   "answer": "EXISTS stops at the first match and works well with correlated checks. IN compares against a list/set. NOT IN breaks if the set contains NULL; prefer NOT EXISTS."
+  },
+  {
+   "id": "c14",
+   "question": "What is an index and what are the trade-offs?",
+   "answer": "An index (usually a B-tree) speeds up lookups, joins and sorts. It costs storage and slows INSERT/UPDATE/DELETE. Clustered index defines physical row order (one per table); non-clustered is a separate structure pointing to rows. Wrapping an indexed column in a function can prevent index use."
+  },
+  {
+   "id": "c15",
+   "question": "Normalisation: 1NF, 2NF, 3NF, BCNF",
+   "answer": "1NF: atomic values, no repeating groups. 2NF: no partial dependency on part of a composite key. 3NF: no transitive dependency of non-key columns. BCNF: every determinant is a candidate key. Denormalise deliberately for read performance."
+  },
+  {
+   "id": "c16",
+   "question": "ACID and isolation levels",
+   "answer": "Atomicity, Consistency, Isolation, Durability. Isolation levels: Read Uncommitted, Read Committed, Repeatable Read, Serializable, which progressively prevent dirty reads, non-repeatable reads and phantom reads."
+  },
+  {
+   "id": "c17",
+   "question": "Stored procedure vs function vs trigger",
+   "answer": "A stored procedure is called explicitly, can change data and return multiple results. A function returns a value and is usable inside queries. A trigger runs automatically on INSERT/UPDATE/DELETE events."
+  },
+  {
+   "id": "c18",
+   "question": "How would you speed up a slow query?",
+   "answer": "Read the plan (EXPLAIN), add or fix indexes, select only needed columns, filter early, avoid functions on indexed columns, replace correlated subqueries with joins/windows, and check statistics and join order."
+  }
+ ]
+}

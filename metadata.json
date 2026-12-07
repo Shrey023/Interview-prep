@@ -1,0 +1,6 @@
+{
+  "name": "PrepOS",
+  "description": "Personal interview-prep command center for developers covering DSA, SQL, JavaScript, C++, Core CS, Projects, Notes, and HR readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
